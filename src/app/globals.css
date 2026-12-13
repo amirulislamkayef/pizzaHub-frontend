@@ -3,7 +3,9 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-
+body {
+  background-color: #F5EEE6;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
