@@ -37,7 +37,7 @@ const ROLE_LINKS = {
     { label: "My Orders", href: "/orders" },
     { label: "Cart", href: "/cart" },
   ],
-  staff: [
+  vendor: [
     { label: "Kitchen Orders", href: "/kitchen/orders" },
     { label: "Menu Status", href: "/kitchen/menu" },
   ],
