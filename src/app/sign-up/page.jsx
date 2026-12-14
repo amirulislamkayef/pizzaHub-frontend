@@ -1,43 +1,50 @@
+
 "use client";
 
-import { useState } from "react";
+import { toast } from "@/components/ui/toast";
 import Link from "next/link";
 import { ArrowRight, Pizza, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
+import { redirect } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
 
 const SignUpPage = () => {
-    const router = useRouter();
 
-    const [loading, setLoading] = useState(false);
-
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        password: "",
-        role: "customer",
-    });
-
-    const handleSubmit = async (e) => {
+    const handleSignUp = async (e) => {
         e.preventDefault();
 
-        setLoading(true);
+        const formData = new FormData(e.currentTarget);
+        const user = Object.fromEntries(formData.entries());
 
-        const { error } = await authClient.signUp.email({
-            name: formData.name,
-            email: formData.email,
-            password: formData.password,
-            role: formData.role,
+        const { data, error } = await authClient.signUp.email({
+            ...user,
         });
 
-        setLoading(false);
+        if (data) {
+            toast.add({
+                title: "Congratulations",
+                description: "Sign Up successful",
+            });
 
-        if (error) {
-            console.log(error.message);
-            return;
+            redirect("/");
         }
 
-        router.push("/sign-in");
+        if (error) {
+            toast.add({
+                type: "error",
+                description: "Sign Up failed. Please try again",
+            });
+        }
     };
 
     return (
@@ -53,7 +60,7 @@ const SignUpPage = () => {
                     </div>
 
                     <Link href="/">
-                        <X size={25} className="text-[#51463f] cursor-pointer" />
+                        <X size={25} className="text-[#51463f]" />
                     </Link>
 
                 </div>
@@ -64,107 +71,98 @@ const SignUpPage = () => {
                 </h1>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSignUp} className="space-y-5">
 
                     {/* Full Name */}
-                    <div>
-                        <label className="block text-sm font-semibold text-[#51463f] mb-2">
+                    <div className="space-y-2">
+                        <Label className="text-[#51463f]">
                             Full name
-                        </label>
+                        </Label>
 
-                        <input
+                        <Input
+                            name="name"
                             type="text"
                             placeholder="Your name"
                             required
-                            value={formData.name}
-                            onChange={(e) =>
-                                setFormData({ ...formData, name: e.target.value })
-                            }
-                            className="w-full h-[50px] px-4 rounded-xl border border-[#e5dcd3] bg-white outline-none focus:border-[#c74732] transition"
+                            className="h-[50px] rounded-xl bg-white border-[#e5dcd3] focus-visible:ring-[#c74732]"
                         />
                     </div>
 
                     {/* Email */}
-                    <div>
-                        <label className="block text-sm font-semibold text-[#51463f] mb-2">
+                    <div className="space-y-2">
+                        <Label className="text-[#51463f]">
                             Email address
-                        </label>
+                        </Label>
 
-                        <input
+                        <Input
+                            name="email"
                             type="email"
                             placeholder="you@example.com"
                             required
-                            value={formData.email}
-                            onChange={(e) =>
-                                setFormData({ ...formData, email: e.target.value })
-                            }
-                            className="w-full h-[50px] px-4 rounded-xl border border-[#e5dcd3] bg-white outline-none focus:border-[#c74732] transition"
+                            className="h-[50px] rounded-xl bg-white border-[#e5dcd3] focus-visible:ring-[#c74732]"
                         />
                     </div>
 
                     {/* Password */}
-                    <div>
-                        <label className="block text-sm font-semibold text-[#51463f] mb-2">
+                    <div className="space-y-2">
+                        <Label className="text-[#51463f]">
                             Password
-                        </label>
+                        </Label>
 
-                        <input
+                        <Input
+                            name="password"
                             type="password"
                             placeholder="6+ characters, uppercase & lowercase"
                             required
                             minLength={6}
-                            value={formData.password}
-                            onChange={(e) =>
-                                setFormData({ ...formData, password: e.target.value })
-                            }
-                            className="w-full h-[50px] px-4 rounded-xl border border-[#e5dcd3] bg-white outline-none focus:border-[#c74732] transition"
+                            className="h-[50px] rounded-xl bg-white border-[#e5dcd3] focus-visible:ring-[#c74732]"
                         />
                     </div>
 
                     {/* Role */}
-                    <div>
-                        <label className="block text-sm font-semibold text-[#51463f] mb-2">
-                            I'm here as
-                        </label>
+                    <div className="space-y-2">
+                        <Label className="text-[#51463f]">
+                            Im here as
+                        </Label>
 
-                        <select
-                            value={formData.role}
-                            onChange={(e) =>
-                                setFormData({ ...formData, role: e.target.value })
-                            }
-                            className="w-full h-[50px] px-4 rounded-xl border border-[#e5dcd3] bg-white outline-none focus:border-[#c74732] cursor-pointer"
-                        >
-                            <option value="customer">
-                                A pizza lover (Customer)
-                            </option>
+                        <Select name="role" defaultValue="customer">
+                            <SelectTrigger className="h-[50px] rounded-xl bg-white border-[#e5dcd3] focus:ring-[#c74732]">
+                                <SelectValue placeholder="Select your role" />
+                            </SelectTrigger>
 
-                            <option value="vendor">
-                                A restaurant owner (Vendor)
-                            </option>
-                        </select>
+                            <SelectContent>
+                                <SelectItem value="customer">
+                                    A pizza lover (Customer)
+                                </SelectItem>
+
+                                <SelectItem value="vendor">
+                                    A restaurant owner (Vendor)
+                                </SelectItem>
+                            </SelectContent>
+                        </Select>
                     </div>
 
                     {/* Submit Button */}
-                    <button
+                    <Button
                         type="submit"
-                        disabled={loading}
-                        className="w-full h-[60px] bg-[#c74732] hover:bg-[#ae3827] text-white font-bold rounded-xl flex items-center justify-center gap-3 transition duration-300 disabled:opacity-60"
+                        className="w-full h-[60px] bg-[#c74732] hover:bg-[#ae3827] text-white font-bold rounded-xl gap-3"
                     >
-                        {loading ? "Creating account..." : "Create my account"}
+                        Create my account
+                        <ArrowRight size={20} />
+                    </Button>
 
-                        {!loading && <ArrowRight size={20} />}
-                    </button>
                     {/* Divider */}
                     <div className="flex items-center gap-4 my-5">
-                        <div className="h-px bg-[#e5dcd3] flex-1"></div>
+                        <div className="h-px bg-[#e5dcd3] flex-1" />
                         <span className="text-sm text-[#988b81]">OR</span>
-                        <div className="h-px bg-[#e5dcd3] flex-1"></div>
+                        <div className="h-px bg-[#e5dcd3] flex-1" />
                     </div>
 
-                    {/* Google Signup Button */}
-                    <button
+                    {/* Google Signup */}
+                    <Button
                         type="button"
-                        className="w-full h-[55px] border border-[#e5dcd3] bg-white hover:bg-[#fff4ed] rounded-xl flex items-center justify-center gap-3 font-semibold text-[#51463f] transition duration-300"
+                        variant="outline"
+                        className="w-full h-[55px] border-[#e5dcd3] bg-white hover:bg-[#fff4ed] rounded-xl text-[#51463f] gap-3"
                     >
                         <svg className="w-5 h-5" viewBox="0 0 48 48">
                             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -174,7 +172,7 @@ const SignUpPage = () => {
                         </svg>
 
                         Continue with Google
-                    </button>
+                    </Button>
 
                 </form>
 
@@ -191,8 +189,7 @@ const SignUpPage = () => {
 
                 {/* Admin Notice */}
                 <p className="text-xs text-[#988b81] mt-7">
-                    Admin access is reserved; it cant be created through public
-                    registration.
+                    Admin access is reserved; it cant be created through public registration.
                 </p>
 
             </div>

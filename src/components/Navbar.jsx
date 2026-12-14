@@ -30,6 +30,7 @@ import {
 const PUBLIC_LINKS = [
   { label: "Home", href: "/" },
   { label: "Browse Menu", href: "/menu" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 const ROLE_LINKS = {
