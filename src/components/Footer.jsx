@@ -1,20 +1,21 @@
-import React from "react";
+import React, { Suspense } from "react";
+import CurrentYear from "@/components/CurrentYear";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Browse Menu", href: "/menu" },
-  { label: "My Orders", href: "/orders" },
-  { label: "Cart", href: "/cart" },
+  { label: "Browse Pizza", href: "/browse-pizza" },
+  { label: "My Orders", href: "/dashboard/my-orders" },
+  { label: "Dashboard", href: "/dashboard" },
 ];
 
 const ACCOUNT_LINKS = [
   { label: "Sign In", href: "/sign-in" },
   { label: "Sign Up", href: "/sign-up" },
   { label: "Dashboard", href: "/dashboard" },
-  { label: "Profile Settings", href: "/profile-settings" },
+  { label: "Profile Settings", href: "/dashboard/profile" },
 ];
 
 export default function Footer() {
@@ -29,7 +30,8 @@ export default function Footer() {
               className="inline-flex items-center gap-2.5 transition-opacity hover:opacity-90"
             >
               <Image
-                src="/images/logo.png"
+                src="/images/logoo.png"
+              unoptimized
                 alt="PizzaHub Logo"
                 width={36}
                 height={36}
@@ -111,7 +113,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} PizzaHub. All rights reserved.</p>
+          <p>&copy; <Suspense fallback="2026"><CurrentYear /></Suspense> PizzaHub. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"

@@ -42,7 +42,7 @@ export default function SignInPage() {
                 description: "Login successful",
             });
 
-            router.push("/");
+            router.push("/dashboard");
             router.refresh();
         }
     };
@@ -176,6 +176,7 @@ export default function SignInPage() {
                 <Button
                     type="button"
                     variant="outline"
+                    onClick={() => authClient.signIn.social({ provider: "google", callbackURL: "/dashboard" })}
                     className="w-full h-11 border-gray-300 hover:bg-orange-50"
                 >
                     <svg viewBox="0 0 48 48" className="w-5 h-5 mr-2">

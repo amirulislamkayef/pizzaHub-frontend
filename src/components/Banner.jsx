@@ -46,7 +46,7 @@ export default function Banner() {
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
-              href="/menu"
+              href="/browse-pizza"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "h-11 gap-2 bg-orange-600 px-6 text-base font-semibold text-white hover:bg-orange-700"

@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable react-hooks/set-state-in-effect -- generated shadcn component syncing with Embla (external system) */
 import * as React from "react"
 import { cn } from "cn"
 import useEmblaCarousel from "embla-carousel-react";
