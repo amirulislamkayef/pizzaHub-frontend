@@ -78,7 +78,7 @@ export default function SignInPage() {
                 </div>
 
                 {/* Sign In Form */}
-                <form className="space-y-5">
+                <form onSubmit={handleLogin} className="space-y-5">
 
                     {/* Email */}
                     <div className="space-y-2">
