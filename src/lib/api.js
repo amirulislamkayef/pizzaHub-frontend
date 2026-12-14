@@ -1,8 +1,15 @@
 // All application APIs live on the existing Express server.
+// Client requests are proxied through /api/proxy so Better Auth cookies on the
+// Next.js origin are always sent with same-origin requests in production.
 export const API_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000";
 
+function proxyUrl(path) {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `/api/proxy${normalized}`;
+}
+
 export async function apiFetch(path, options = {}) {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(proxyUrl(path), {
     credentials: "include",
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
@@ -25,7 +32,7 @@ export const api = {
 export async function uploadImage(file) {
   const form = new FormData();
   form.append("image", file);
-  const res = await fetch(`${API_URL}/api/upload/image`, {
+  const res = await fetch(proxyUrl("/api/upload/image"), {
     method: "POST",
     credentials: "include",
     body: form,
